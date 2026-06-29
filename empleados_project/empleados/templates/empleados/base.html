@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Sistema de Empleados{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body { background-color: #f0f4f8; }
+        .sidebar { min-height: 100vh; background: #1e3a5f; }
+        .sidebar .nav-link { color: #a8c4e0; font-size: 0.92rem; padding: .45rem 1rem; border-radius: 6px; }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active { background: #2d5a9e; color: #fff; }
+        .sidebar .section-label { color: #5a8fc0; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; padding: .6rem 1rem .2rem; font-weight: 700; }
+        .sidebar .logo { color: #fff; font-size: 1.2rem; font-weight: 700; padding: 1.2rem 1rem; border-bottom: 1px solid #2d5a9e; }
+        .sidebar .badge-mode { font-size: 0.65rem; padding: 2px 6px; border-radius: 4px; }
+        .content-area { padding: 2rem; }
+        .card { border: none; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.07); }
+        .card-header { border-radius: 12px 12px 0 0 !important; font-weight: 600; }
+        .table th { background: #f8fafc; font-size: .85rem; text-transform: uppercase; letter-spacing: .5px; color: #5a6a7e; }
+        .btn-accion { width: 32px; height: 32px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; }
+        .mode-vbf { color: #198754; }
+        .mode-vbc { color: #0d6efd; }
+        .pill-vbf { background: #d1e7dd; color: #0a3622; }
+        .pill-vbc { background: #cfe2ff; color: #084298; }
+        .alert { border-radius: 10px; }
+    </style>
+</head>
+<body>
+<div class="d-flex">
+    <!-- SIDEBAR -->
+    <nav class="sidebar d-flex flex-column" style="width:240px; min-width:240px;">
+        <div class="logo"><i class="bi bi-people-fill me-2"></i>Empleados</div>
+
+        <div class="py-3 px-2 flex-grow-1">
+            <div class="section-label">VBF <span class="badge pill-vbf badge-mode ms-1">Funciones</span></div>
+            <a href="{% url 'cargo_lista_vbf' %}" class="nav-link {% if request.resolver_match.url_name == 'cargo_lista_vbf' %}active{% endif %}">
+                <i class="bi bi-briefcase me-2"></i>Cargos
+            </a>
+            <a href="{% url 'empleado_lista_vbf' %}" class="nav-link {% if request.resolver_match.url_name == 'empleado_lista_vbf' %}active{% endif %}">
+                <i class="bi bi-person-badge me-2"></i>Empleados
+            </a>
+
+            <div class="section-label mt-3">VBC <span class="badge pill-vbc badge-mode ms-1">Clases</span></div>
+            <a href="{% url 'cargo_lista_vbc' %}" class="nav-link {% if request.resolver_match.url_name == 'cargo_lista_vbc' %}active{% endif %}">
+                <i class="bi bi-briefcase me-2"></i>Cargos
+            </a>
+            <a href="{% url 'empleado_lista_vbc' %}" class="nav-link {% if request.resolver_match.url_name == 'empleado_lista_vbc' %}active{% endif %}">
+                <i class="bi bi-person-badge me-2"></i>Empleados
+            </a>
+        </div>
+
+        <div class="px-3 py-3" style="border-top:1px solid #2d5a9e; font-size:.78rem; color:#5a8fc0;">
+            Guía 3 · Django CRUD
+        </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main class="flex-grow-1 content-area">
+        {% if messages %}
+            {% for msg in messages %}
+                <div class="alert alert-{{ msg.tags }} alert-dismissible fade show" role="alert">
+                    <i class="bi bi-check-circle-fill me-2"></i>{{ msg }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

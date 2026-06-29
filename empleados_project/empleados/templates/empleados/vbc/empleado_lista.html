@@ -1,0 +1,55 @@
+{% extends 'empleados/base.html' %}
+{% block title %}Empleados (VBC){% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="mb-0 fw-bold">Listado de Empleados</h4>
+        <small class="text-muted"><span class="badge bg-primary">VBC</span> Vistas Basadas en Clases</small>
+    </div>
+    <a href="{% url 'empleado_crear_vbc' %}" class="btn btn-primary">
+        <i class="bi bi-plus-circle me-1"></i> Nuevo Empleado
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th class="ps-4">#</th>
+                    <th>Apellidos y Nombres</th>
+                    <th>Correo</th>
+                    <th>Cargo</th>
+                    <th>Sueldo</th>
+                    <th>Fecha Ingreso</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for emp in empleados %}
+                <tr>
+                    <td class="ps-4 text-muted">{{ forloop.counter }}</td>
+                    <td class="fw-semibold">{{ emp.apellidos }}, {{ emp.nombres }}</td>
+                    <td class="text-muted">{{ emp.correo }}</td>
+                    <td><span class="badge bg-info text-dark">{{ emp.cargo }}</span></td>
+                    <td>${{ emp.sueldo }}</td>
+                    <td>{{ emp.fecha_ingreso }}</td>
+                    <td class="text-center">
+                        <a href="{% url 'empleado_editar_vbc' emp.pk %}" class="btn btn-sm btn-outline-primary btn-accion me-1" title="Editar">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <a href="{% url 'empleado_eliminar_vbc' emp.pk %}" class="btn btn-sm btn-outline-danger btn-accion" title="Eliminar">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-center py-4 text-muted">No hay empleados registrados.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
